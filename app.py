@@ -4,9 +4,7 @@ import sqlite3, os, uuid, csv, io
 from datetime import datetime
 from functools import wraps
 
-app = Flask(__name__)
-app.secret_key = os.environ.get("SECRET_KEY", "change-this-secret-key-before-deployment")
-DB = os.path.join("data", "smart_srikakulam.db")
+
 UPLOAD = os.path.join("static", "uploads")
 os.makedirs(UPLOAD, exist_ok=True)
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
