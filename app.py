@@ -3,7 +3,16 @@ from werkzeug.utils import secure_filename
 import sqlite3, os, uuid, csv, io
 from datetime import datetime
 from functools import wraps
+app = Flask(__name__)
+app.secret_key = os.environ.get("SECRET_KEY", "change-this-secret-key-before-deployment")
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.path.join(BASE_DIR, "data")
+os.makedirs(DATA_DIR, exist_ok=True)
+
+DB = os.path.join(DATA_DIR, "smart_srikakulam.db")
+UPLOAD = os.path.join(BASE_DIR, "static", "uploads")
+os.makedirs(UPLOAD, exist_ok=True)
 
 UPLOAD = os.path.join("static", "uploads")
 os.makedirs(UPLOAD, exist_ok=True)
@@ -234,6 +243,7 @@ def too_large(e):
 @app.errorhandler(403)
 def forbidden(e): return render_template("message.html",title="Access denied",message="You do not have permission to view this page."),403
 
+init_db()
+
 if __name__=="__main__":
-    init_db()
     app.run(debug=True)
