@@ -1,0 +1,1 @@
+Uploaded complaint images are saved in this folder when the app is running.
