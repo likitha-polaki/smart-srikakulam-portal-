@@ -1,0 +1,1 @@
+function getLocation(){if(!navigator.geolocation){alert("Geolocation is not supported.");return;}navigator.geolocation.getCurrentPosition(p=>{document.getElementById("lat").value=p.coords.latitude;document.getElementById("lon").value=p.coords.longitude;},()=>alert("Location permission was not granted."));}
